@@ -1,0 +1,19 @@
+import { Text, TouchableOpacity, TouchableOpacityProps } from "react-native";
+import { ButtonVarians, buttonVariants } from "./button.variants";
+import { FC } from "react";
+import { Ionicons } from "@expo/vector-icons";
+
+interface AppButtonProps extends TouchableOpacityProps, ButtonVarians { 
+    leftIcon?: keyof typeof Ionicons.glyphMap
+    children: string
+}
+
+export const AppButton: FC<AppButtonProps> = ({ leftIcon, children, ...rest }) => { 
+    const styles = buttonVariants()
+
+    return (
+        <TouchableOpacity className={styles.base()} { ...rest }>
+            <Text>{children}</Text>
+        </TouchableOpacity>
+    )
+}
