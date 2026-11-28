@@ -13,7 +13,7 @@ export const AppButton: FC<AppButtonProps> = ({ leftIcon, children, ...rest }) =
 
     return (
         <TouchableOpacity className={styles.base()} { ...rest }>
-            <Text>{children}</Text>
+            <Text className={styles.text()}>{children}</Text>
         </TouchableOpacity>
     )
 }
