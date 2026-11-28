@@ -1,31 +1,66 @@
-import { FC, useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native'
+import { router } from 'expo-router'
+import { FC } from 'react'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { AppInputController } from '../../shared/components/AppInputController'
+import { AuthFormHeader } from '../../shared/components/AuthFormHeader'
+import { KeyboardContainer } from '../../shared/components/KeyboardContainer'
 import { useRegisterViewModel } from './useRegister.viewModel'
-import { AppInputController } from '../../shared/components/AppInputController';
-import { AuthFormHeader } from '../../shared/components/AuthFormHeader';
-import { router } from 'expo-router';
 
 export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
-    onSubmit,
-    control
+  onSubmit,
+  control,
 }) => {
-    return (
-        <View className='flex-1 items-center justify-center'>
-            <AuthFormHeader title='Crie sua conta' subTitle='Informe os seus dados pessoais e de acesso' />
-            <AppInputController
-                control={control}
-                name='email'
-                label='E-MAIl'
-                leftIcon='mail-outline'
-            />
-          
-            <TouchableOpacity  onPress={() => onSubmit()}>
-                <Text>Registrar</Text>
-            </TouchableOpacity>
+  return (
+    <KeyboardContainer>
+      <ScrollView className="flex-1 px-[40px]">
+        <AuthFormHeader
+          title="Crie sua conta"
+          subTitle="Informe seus dados pessoais e de acesso"
+        />
+        <AppInputController
+          leftIcon="person-outline"
+          label="NOME"
+          control={control}
+          name="name"
+        />
 
-            <TouchableOpacity  onPress={() => router.push('/login')}>
-                <Text>Login</Text>
-            </TouchableOpacity>
-        </View>
-    )
+        <AppInputController
+          leftIcon="call-outline"
+          label="TELEFONE"
+          control={control}
+          name="phone"
+        />
+        <AppInputController
+          leftIcon="mail-outline"
+          label="E-MAIL"
+          control={control}
+          name="email"
+        />
+
+        <AppInputController
+          leftIcon="lock-closed-outline"
+          label="SENHA"
+          control={control}
+          name="password"
+          secureTextEntry
+        />
+
+        <AppInputController
+          leftIcon="lock-closed-outline"
+          label="CONFIRMAR SENHA"
+          control={control}
+          name="confirmPassword"
+          secureTextEntry
+        />
+
+        <TouchableOpacity onPress={() => onSubmit}>
+          <Text>Registrar</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => router.push('/login')}>
+          <Text>Login</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </KeyboardContainer>
+  )
 }
