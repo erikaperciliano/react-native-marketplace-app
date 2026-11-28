@@ -61,7 +61,7 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
           secureTextEntry
         />
 
-        <TouchableOpacity onPress={() => onSubmit}>
+        <TouchableOpacity onPress={() => onSubmit()}>
           <Text>Registrar</Text>
         </TouchableOpacity>
 
