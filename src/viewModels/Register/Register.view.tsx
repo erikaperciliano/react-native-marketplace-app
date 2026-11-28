@@ -1,25 +1,21 @@
 import { FC, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native'
 import { useRegisterViewModel } from './useRegister.viewModel'
-import { AppInput } from '../../shared/components/AppInput';
+import { AppInputController } from '../../shared/components/AppInputController';
 
-export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({ onSubmit }) => {
-    const [email, setEmail] = useState('')
-
+export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
+    onSubmit,
+    control
+}) => {
     return (
         <View className='flex-1 items-center justify-center'>
-            <AppInput
-                label='E-mail'
-                value={email}
+            <AppInputController
+                control={control}
+                name='email'
+                label='E-MAIl'
                 leftIcon='mail-outline'
-                onChangeText={setEmail}
-                error='E-mail inválido'
             />
-            <AppInput
-                label='Senha'
-                leftIcon='lock-closed-outline'
-                secureTextEntry={true}
-            />
+          
             <TouchableOpacity  onPress={() => onSubmit()}>
                 <Text>Registrar</Text>
             </TouchableOpacity>

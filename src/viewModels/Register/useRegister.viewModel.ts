@@ -11,11 +11,10 @@ export const useRegisterViewModel = () => {
     const { control, handleSubmit, formState: { errors }, } = useForm<RegisterFormData>({
         resolver: yupResolver(registerSchema),
         defaultValues: {
-            phone: '22222222222',
-            confirmPassword: '12345678',
-            email: 'teste3teste@gmail.com',
-            name: 'teste3',
-            password: '12345678',
+            phone: '',
+            confirmPassword: '',
+            email: '',
+            name: '',
         }
     })
 
