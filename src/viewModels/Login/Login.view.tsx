@@ -44,7 +44,13 @@ export const LoginView: FC<ReturnType<typeof useLoginViewModel>> = ({
                     <Text>Registro</Text>
                 </TouchableOpacity>
 
-                <AppButton>AppButton</AppButton>
+                <AppButton
+                    variant="outline"
+                    rightIcon="arrow-forward"
+                    onPress={() => alert('TESTE!')}
+                >
+                    AppButton
+                </AppButton>
             </View>
         </KeyboardContainer>
     )
