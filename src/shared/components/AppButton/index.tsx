@@ -17,6 +17,7 @@ export const AppButton: FC<AppButtonProps> = ({
     variant = 'field',
     isLoading,
     isDisabled,
+    className,
     ...rest
 }) => { 
 
@@ -45,7 +46,7 @@ export const AppButton: FC<AppButtonProps> = ({
     }
 
     return (
-        <TouchableOpacity className={styles.base()} { ...rest }>
+        <TouchableOpacity className={styles.base({ className })} { ...rest }>
             {renderContent()}
         </TouchableOpacity>
     )

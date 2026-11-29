@@ -1,6 +1,7 @@
 import { router } from 'expo-router'
 import { FC } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { AppButton } from '../../shared/components/AppButton'
 import { AppInputController } from '../../shared/components/AppInputController'
 import { AuthFormHeader } from '../../shared/components/AuthFormHeader'
 import { KeyboardContainer } from '../../shared/components/KeyboardContainer'
@@ -22,7 +23,7 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
           label="NOME"
           control={control}
           name="name"
-          placeholder='Seu nome completo'
+          placeholder="Seu nome completo"
         />
 
         <AppInputController
@@ -30,10 +31,10 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
           label="TELEFONE"
           control={control}
           name="phone"
-          placeholder='(00) 00000-0000'
+          placeholder="(00) 00000-0000"
         />
 
-        <Text className='text-base mt-6 font-bold text-gray-500'>Acesso</Text>
+        <Text className="text-base mt-6 font-bold text-gray-500">Acesso</Text>
 
         <AppInputController
           leftIcon="mail-outline"
@@ -57,17 +58,22 @@ export const RegisterView: FC<ReturnType<typeof useRegisterViewModel>> = ({
           label="CONFIRMAR SENHA"
           control={control}
           name="confirmPassword"
-          placeholder='Confirme a sua senha'
+          placeholder="Confirme sua senha"
           secureTextEntry
         />
 
-        <TouchableOpacity onPress={() => onSubmit()}>
-          <Text>Registrar</Text>
-        </TouchableOpacity>
+        <AppButton className="mt-6" onPress={() => onSubmit()}>
+          Registrar
+        </AppButton>
 
-        <TouchableOpacity onPress={() => router.push('/login')}>
-          <Text>Login</Text>
-        </TouchableOpacity>
+        <View className="pt-16">
+          <Text className="text-base mb-6 text-gray-300">
+            Já tem uma conta?
+          </Text>
+          <AppButton variant="outline" onPress={() => router.push('/login')}>
+            Login
+          </AppButton>
+        </View>
       </ScrollView>
     </KeyboardContainer>
   )

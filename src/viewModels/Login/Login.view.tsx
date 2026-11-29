@@ -14,43 +14,54 @@ export const LoginView: FC<ReturnType<typeof useLoginViewModel>> = ({
     return (
         <KeyboardContainer>
             <View className="flex-1 items-center justify-center px-[40px]">
-                <AuthFormHeader
-                title="Acesse sua conta"
-                subTitle="Informe seu e-mail e senha para entrar"
-                />
+                <View className="flex-1 w-full items-center justify-center">
+                    <AuthFormHeader
+                    title="Acesse sua conta"
+                    subTitle="Informe seu e-mail e senha para entrar"
+                    />
 
-                <AppInputController
-                    control={control}
-                    name="email"
-                    leftIcon="mail-outline"
-                    label="E-MAIL"
-                    placeholder="mail@example.com.br"
-                />
+                    <AppInputController
+                        control={control}
+                        name="email"
+                        leftIcon="mail-outline"
+                        label="E-MAIL"
+                        placeholder="mail@example.com.br"
+                    />
 
-                <AppInputController
-                    control={control}
-                    name="password"
-                    leftIcon="lock-closed-outline"
-                    label="SENHA"
-                    placeholder="Sua senha"
-                    secureTextEntry
-                />
+                    <AppInputController
+                        control={control}
+                        name="password"
+                        leftIcon="lock-closed-outline"
+                        label="SENHA"
+                        placeholder="Sua senha"
+                        secureTextEntry
+                    />
 
-                <TouchableOpacity onPress={() => onSubmit()}>
-                    <Text>Login</Text>
-                </TouchableOpacity>
+                    <AppButton
+                        className="mt-6"
+                        rightIcon="arrow-forward"
+                        onPress={() => onSubmit()}
+                    >
+                        Login
+                    </AppButton>
+                </View>
+                <View className="flex-2 pb-16">
+                    <Text
+                        className="text-base mb-6 text-gray-300"
+                    >
+                        Ainda não tem uma conta?
+                    </Text>
 
-                <TouchableOpacity onPress={() => router.push('/register')}>
-                    <Text>Registro</Text>
-                </TouchableOpacity>
+                    <AppButton
+                        variant="outline"
+                        rightIcon="arrow-forward"
+                        onPress={() => router.push('/register')}
+                    >
+                        Registro
+                    </AppButton>
+                </View>
 
-                <AppButton
-                    variant="outline"
-                    rightIcon="arrow-forward"
-                    onPress={() => alert('TESTE!')}
-                >
-                    AppButton
-                </AppButton>
+                
             </View>
         </KeyboardContainer>
     )
