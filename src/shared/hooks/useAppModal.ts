@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useModalStore } from "../store/modal-store";
 import { createElement } from 'react';
-import { SelectionModel } from '../components/Modals/SelectionModel';
+import { SelectionModel, SelectionModelProps } from '../components/Modals/SelectionModel';
 
-interface SelectionOption { 
+export interface SelectionOption { 
     text: string
     onPress: () => void
     icon?: keyof typeof Ionicons.glyphMap
@@ -13,12 +13,21 @@ interface SelectionOption {
 export const useAppModal = () => { 
     const { open, close } = useModalStore()
 
-    const showSelection = (config: {
+    const showSelection = ({
+        options,
+        title,
+        message,
+    }: {
         title: string,
         message?: string,
         options: SelectionOption[]
     }) => { 
-        open(createElement(SelectionModel))
+        open(
+            createElement(SelectionModel, {
+                options,
+                title,
+                message,
+            } satisfies SelectionModelProps))
     }
 
     return { showSelection }
