@@ -11,7 +11,7 @@ interface ModalStore {
     isOpen: boolean
     content: ReactNode | null
     config: ModalConfig
-    open: (content: ReactNode, config: ModalConfig) => void
+    open: (content: ReactNode, config?: ModalConfig) => void
     close: () => void
 }
 
@@ -24,7 +24,7 @@ export const useModalStore = create<ModalStore>((set, get) => ({
         statusBarTranslucent: false,
     },
 
-    open: (content: ReactNode, config: ModalConfig) => set({
+    open: (content: ReactNode, config?: ModalConfig) => set({
         isOpen: true,
         content,
         config: {
