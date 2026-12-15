@@ -3,11 +3,13 @@ import { useModalStore } from "../store/modal-store";
 import { createElement } from 'react';
 import { SelectionModel, SelectionModelProps } from '../components/Modals/SelectionModel';
 
+export type SelectionVariant = 'primary' | 'secondary' | 'danger'
+
 export interface SelectionOption { 
     text: string
     onPress: () => void
     icon?: keyof typeof Ionicons.glyphMap
-    variant?: 'primary' | 'secondary' | 'danger'
+    variant?: SelectionVariant
 }
 
 export const useAppModal = () => { 
