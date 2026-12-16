@@ -3,40 +3,18 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { registerSchema, RegisterFormData } from './register.schema'
 import { useRegisterMutation } from '../../shared/queries/auth/use-register.mutation'
 import { useUserStore } from '../../shared/store/user-store';
-import { useAppModal } from '../../shared/hooks/useAppModal';
-import { useCamera } from '../../shared/hooks/useCamera';
-import { useGallery } from '../../shared/hooks/useGallery';
+import { useImage } from '../../shared/hooks/useImage';
+
 
 export const useRegisterViewModel = () => {
     const userRegisterMutation = useRegisterMutation()
-    const { setSession, user } = useUserStore()
-    const modals = useAppModal()
-    const { openCamera } = useCamera({})
-    const { openGallery } = useGallery({})
+    const { setSession } = useUserStore()
+    const { handleSelectImage } = useImage()
 
-    const handleSelectAvatar = () => { 
-        modals.showSelection({
-            title: 'Selecionar foto',
-            message: 'Escolha uma opção:',
-            options: [
-                {
-                    text: 'Galeria',
-                    icon: 'images',
-                    variant: 'primary',
-                    onPress: async () => {
-                        const imageUri = await openGallery()
-                       console.log(imageUri)
-                    },
-                },
-                 {
-                    text: 'Câmera',
-                    icon: 'camera',
-                    variant: 'primary',
-                    onPress: openCamera,
-                }
-            ]
-        })
+    const handleSelectAvatar = async () => { 
+        await handleSelectImage()
     }
+
 
     const { control, handleSubmit, formState: { errors }, } = useForm<RegisterFormData>({
         resolver: yupResolver(registerSchema),
