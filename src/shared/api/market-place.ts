@@ -35,8 +35,6 @@ export class MarketPlaceApiClient {
             if (userData) { 
                 const { state: { token } } = JSON.parse(userData)
 
-                console.log(token)
-
                 if (token) { 
                     config.headers.Authorization = `Bearer ${token}`
                 }
@@ -46,6 +44,65 @@ export class MarketPlaceApiClient {
         }, (error) => {
             return Promise.reject(error)
         })
+
+        this.instance.interceptors.response.use(
+            (response) => response,
+            async(error) => { 
+                const originalRequest = error.config
+
+                if (
+                    error.response?.status === 401 &&
+                    error.response?.data?.message === 'Token expirado' &&
+                    !this.isRefreshing
+                ) { 
+                    this.isRefreshing = true
+                    try {
+                        const userData = await AsyncStorage.getItem('marketplace-auth')
+
+                        if (!userData) { 
+                            throw new Error('Usuário não autenticado!')
+                        }
+
+                        const {
+                            state: { refreshToken },
+                        } = JSON.parse(userData)
+
+                        if (!refreshToken) { 
+                            throw new Error('Refresh token não encontrado!')
+                        }
+
+                        const { data: response} = await this.instance.post('/auth/refresh', {
+                            refreshToken,
+                        })
+
+                        const currentUserData = JSON.parse(userData)
+
+                        currentUserData.this.state.token = response.token
+                        currentUserData.state.refreshToken = response.refreshToken
+
+                        await AsyncStorage.setItem(
+                            'marketplace-auth', 
+                            JSON.stringify(currentUserData)
+                        )
+
+                        originalRequest.headers.Authorization = `Bearer ${response.token}`
+
+                        return this.instance(originalRequest)
+
+                    } catch (error) {
+                        return Promise.reject(new Error('Sessão expirada, faça o login novamente.'))
+                    } finally { 
+                        this.isRefreshing = false
+                    }
+                }
+
+                if (error.response && error.response.data) {
+                    return Promise.reject(new Error(error.repsonse.data.message))
+                } else { 
+                    return Promise.reject('Falha na requisição')
+                }
+            }
+        )
     }
 }
 
