@@ -10,6 +10,8 @@ export default function PrivateLayout() {
     }
 
     return(
-        <Stack />
+        <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }}/>
+        </Stack>
     )
 }
