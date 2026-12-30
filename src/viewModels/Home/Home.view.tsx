@@ -5,8 +5,17 @@ import { SearchInput } from './components/SearchInput';
 import { ProductCard } from './components/ProductCard';
 import { FC } from 'react';
 import { useHomeViewModel } from './useHome.viewModel';
+import { Footer } from '../Footer';
 
-export const HomeView: FC<ReturnType<typeof useHomeViewModel>> = ({ products, handleEndReached }) => {
+export const HomeView: FC<ReturnType<typeof useHomeViewModel>> = ({
+    products,
+    handleEndReached,
+    isLoading,
+    hasNextPage,
+    isFetchingNextPage,
+}) => {
+
+    console.log({ hasNextPage, isLoading,isFetchingNextPage })
 
     return(
         <SafeAreaView edges={['top']} className='flex-1'>
@@ -15,6 +24,7 @@ export const HomeView: FC<ReturnType<typeof useHomeViewModel>> = ({ products, ha
                 renderItem={({ item }) => <ProductCard product={item} />}
                 keyExtractor={({ id }) => `product-list-item-${id}`}
                 numColumns={2}
+                ListFooterComponent={<Footer isLoading={hasNextPage && Boolean(isLoading || isFetchingNextPage)} />}
                 onEndReached={handleEndReached}
                 columnWrapperStyle={{
                     justifyContent: 'space-between'
