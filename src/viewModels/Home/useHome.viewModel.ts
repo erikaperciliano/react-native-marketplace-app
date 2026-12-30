@@ -22,11 +22,16 @@ export const useHomeViewModel = () => {
         await refetch()
     }
 
+    const handleEndReached = () => { 
+        handleLoadMore()
+    }
+
     console.log(JSON.stringify(products, null, 2))
 
     return {
         handleLoadMore,
         handleRefresh,
         products,
+        handleEndReached,
     }
 }

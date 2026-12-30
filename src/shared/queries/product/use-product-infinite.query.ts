@@ -32,7 +32,8 @@ export const useProductInfiniteQuery = () => {
             return lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined
         },
         initialPageParam: 1,
-        queryKey: ['products']
+        queryKey: ['products'],
+        staleTime: 1000 * 60 * 1,
     })
 
     const products = data?.pages.flatMap((page) => page.data).map((product) => ({
