@@ -31,7 +31,6 @@ export class MarketPlaceApiClient {
     private setupIntercepters() { 
         this.instance.interceptors.request.use(async (config) => { 
             const userData = await AsyncStorage.getItem('marketplace-auth')
-            console.log(userData)
 
             if (userData) { 
                 const { state: { token } } = JSON.parse(userData)
@@ -109,7 +108,7 @@ export class MarketPlaceApiClient {
     }
 
     private async handleUnAuthorized() { 
-        const { logout } = useUserStore()
+        const { logout } = useUserStore.getState()
         delete this.instance.defaults.headers.common['Authorization']
         logout()
     }

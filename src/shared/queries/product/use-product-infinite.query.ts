@@ -1,5 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getProducts } from "../../services/product.service";
+import { BuildImageUrl } from "../../helpers/buildImageUrl";
 
 export const useProductInfiniteQuery = () => { 
     const {
@@ -33,8 +34,14 @@ export const useProductInfiniteQuery = () => {
         initialPageParam: 1,
         queryKey: ['products']
     })
+
+    const products = data?.pages.flatMap((page) => page.data).map((product) => ({
+        ...product,
+        photo: BuildImageUrl(product.photo)
+    }))
+
     return {
-        data,
+        products,
         error,
         fetchNextPage,
         hasNextPage,
